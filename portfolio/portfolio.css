@@ -88,19 +88,15 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .shot a { display: block; cursor: zoom-in; }
 .shot img { width: 100%; transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
 .shot a:hover img { transform: translateY(-4px); }
-.shot figcaption { margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--faint); text-align: center; }
+.shot figcaption, .sheets-caption { margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--faint); text-align: center; }
 .shot--phone img { border-radius: 12% / 5.6%; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .55); }
 .shot--phone-legacy img { border-radius: 4% / 2.4%; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .55); }
 .shot--desktop img { border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); }
 .shot--video video { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); }
 .shot--window img { filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .25)); }
-.video { margin-bottom: 16px; }
-.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 28px; background: var(--surface); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
 
-/* Sketch icon sheets. Each sheet spaces its glyphs 60 units apart (1020 units wide for 24 pt, 1068 for 17 pt). Padding p on a panel of width W leaves the sheet W − 2p, so p = 60 / (sheet + 120) of W makes the margin equal that gap on every side. */
-.sheets { margin-top: 24px; padding: var(--sheet-pad); background: #fff; border-radius: 32px; }
-.sheets--24 { --sheet-pad: calc(100% * 60 / 1140); }
-.sheets--17 { --sheet-pad: calc(100% * 60 / 1188); }
+/* Sketch icon sheet. Its glyphs sit 60 units apart on a 1068-unit-wide sheet. Padding p on a panel of width W leaves the sheet W − 2p, so p = 60 / 1188 of W makes the margin equal that gap on every side. */
+.sheets { margin-top: 24px; padding: calc(100% * 60 / 1188); background: #fff; border-radius: 32px; }
 .sheet { min-width: 0; }
 .sheet-scroll { overflow-x: auto; scrollbar-width: none; }
 .sheet-scroll::-webkit-scrollbar { display: none; }
