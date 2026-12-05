@@ -29,12 +29,15 @@
   markActive();
   window.addEventListener("scroll", markActive, { passive: true });
 
-  // Videos play only while on screen, so off-screen ones neither download nor use the CPU.
+  // Videos play only while on screen, so off-screen ones don't use the CPU or keep downloading.
+  // The Sketch video keeps the autoplay attribute: Safari on the Mac didn't start it from play() alone.
   const videos = document.querySelectorAll("video[data-autoplay]");
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    videos.forEach((video) => { video.autoplay = false; video.pause(); });
+  } else if ("IntersectionObserver" in window) {
     const player = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) target.play().catch(() => {});
+        if (isIntersecting) target.play().catch((error) => console.warn("Video didn't start:", error));
         else target.pause();
       }
     }, { threshold: 0.25 });
